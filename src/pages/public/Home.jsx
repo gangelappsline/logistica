@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Anchor, Radar, Truck, Landmark, ArrowRight, ShieldCheck, Award, BadgeCheck, Star } from 'lucide-react';
+import { Anchor, Radar, Truck, Landmark, ArrowRight, ShieldCheck, Award, BadgeCheck, Quote } from 'lucide-react';
 import TrackingSearch from '../../components/TrackingSearch';
 import { GlassCard } from '../../components/ui/Card';
 import PageTransition from '../../components/PageTransition';
+import { marketingCopy } from '../../data/marketingCopy';
 
 const WHY_ICONS = [Anchor, Radar, Truck, Landmark];
-const CERTS = ['ISO 9001:2015', 'C-TPAT', 'OEA · Aduana MX', 'NOM-012-SCT', 'BASC', 'Sello de Calidad'];
+const SERVICE_TAGS = ['FTL · LTL', 'Coordinación portuaria', 'Rutas nacionales', 'Seguimiento por hitos', 'Carga especializada', 'Entrega B2B'];
 
 export default function Home() {
-  const { t } = useTranslation();
-  const why = t('why.items', { returnObjects: true });
+  const { t, i18n } = useTranslation();
+  const copy = marketingCopy[i18n.language?.startsWith('en') ? 'en' : 'es'];
+  const why = copy.why.items;
   const stats = [
     { value: '48,500+', label: t('hero.stats.shipments') },
     { value: '32', label: t('hero.stats.cities') },
@@ -94,8 +96,8 @@ export default function Home() {
       {/* ── WHY US ───────────────────────────────────────────────────────── */}
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{t('why.title')}</h2>
-          <p className="mt-3 text-steel-400">{t('why.subtitle')}</p>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.why.title}</h2>
+          <p className="mt-3 text-steel-400">{copy.why.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -114,22 +116,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CERTIFICATIONS MARQUEE ───────────────────────────────────────── */}
+      {/* ── ILLUSTRATIVE CUSTOMER STORIES ─────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson-400">{i18n.language.startsWith('en') ? 'Industry perspectives' : 'Perspectivas por industria'}</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{copy.cases.title}</h2>
+          <p className="mt-3 text-sm text-steel-500">{copy.cases.subtitle}</p>
+        </div>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {copy.cases.items.map((story) => (
+            <GlassCard key={story.title} className="p-6 sm:p-7">
+              <span className="inline-flex rounded-full border border-crimson-500/20 bg-crimson-600/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-crimson-300">{story.industry}</span>
+              <h3 className="mt-4 font-display text-xl font-bold text-white">{story.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-steel-300"><span className="font-semibold text-white">{i18n.language.startsWith('en') ? 'Challenge' : 'Reto'}: </span>{story.challenge}</p>
+              <p className="mt-2 text-sm leading-relaxed text-steel-400"><span className="font-semibold text-steel-200">{i18n.language.startsWith('en') ? 'Approach' : 'Enfoque'}: </span>{story.approach}</p>
+              <div className="mt-5 border-t border-white/10 pt-5">
+                <Quote className="h-5 w-5 text-crimson-400" />
+                <blockquote className="mt-2 text-sm italic leading-relaxed text-steel-200">{story.quote}</blockquote>
+                <p className="mt-3 text-xs font-semibold text-steel-500">{story.attribution}</p>
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SERVICE CAPABILITIES ─────────────────────────────────────────── */}
       <section className="border-y border-white/10 bg-ink-950/60 py-8">
         <div className="relative overflow-hidden">
           <div className="flex w-max animate-marquee items-center gap-10 pr-10">
-            {[...CERTS, ...CERTS].map((c, i) => (
-              <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold uppercase tracking-widest text-steel-400">
+            {[...SERVICE_TAGS, ...SERVICE_TAGS].map((label, i) => (
+              <span key={`${label}-${i}`} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold uppercase tracking-widest text-steel-400">
                 {i % 3 === 0 ? <ShieldCheck className="h-4 w-4 text-crimson-500" /> : i % 3 === 1 ? <Award className="h-4 w-4 text-crimson-500" /> : <BadgeCheck className="h-4 w-4 text-crimson-500" />}
-                {c}
+                {label}
               </span>
             ))}
           </div>
         </div>
-        <p className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-steel-500">
-          <Star className="h-4 w-4 fill-crimson-500 text-crimson-500" />
-          4.9/5 · +300 clientes activos en todo México
-        </p>
       </section>
     </PageTransition>
   );
