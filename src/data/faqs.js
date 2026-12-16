@@ -49,7 +49,7 @@ export const FAQS = {
     {
       category: 'cargo',
       q: '¿Cómo rastreo mi envío después de que sale?',
-      a: 'Todos nuestros viajes incluyen rastreo en tiempo real: ingresa tu número de guía (ej. LR-2026-8841) en el buscador de esta página y verás la posición en el mapa, los nodos de seguimiento con fecha y hora, y la entrega estimada. Además, te notificamos los hitos clave por correo o WhatsApp según el servicio contratado.',
+      a: 'Todos nuestros viajes incluyen rastreo en tiempo real, pero es privado: como cliente lo sigues desde tu panel con la posición en el mapa (OpenStreetMap), los nodos de seguimiento con fecha y hora, y la entrega estimada. Además, te notificamos los hitos clave por correo o WhatsApp según el servicio contratado.',
     },
   ],
   en: [
@@ -101,7 +101,7 @@ export const FAQS = {
     {
       category: 'cargo',
       q: 'How do I track my shipment after it departs?',
-      a: 'Every trip includes real-time tracking: enter your waybill number (e.g. LR-2026-8841) in the search box on this page and you will see the position on the map, tracking nodes with date and time, and the estimated delivery. We also notify you of key milestones by email or WhatsApp per the contracted service.',
+      a: 'Every trip includes real-time tracking, but it is private: as a customer you follow it from your dashboard with the position on the map (OpenStreetMap), tracking nodes with date and time, and the estimated delivery. We also notify you of key milestones by email or WhatsApp per the contracted service.',
     },
   ],
 };

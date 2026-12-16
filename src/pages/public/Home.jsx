@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Anchor, Radar, Truck, Landmark, ArrowRight, ShieldCheck, Award, BadgeCheck, Quote } from 'lucide-react';
-import TrackingSearch from '../../components/TrackingSearch';
+import { Anchor, Radar, Truck, Landmark, ArrowRight, ShieldCheck, Award, BadgeCheck, Quote, Calculator, PhoneCall, Clock3 } from 'lucide-react';
 import { GlassCard } from '../../components/ui/Card';
 import PageTransition from '../../components/PageTransition';
 import TraceabilitySection from '../../components/home/TraceabilitySection';
@@ -55,28 +54,33 @@ export default function Home() {
 
             <p className="mt-6 max-w-xl text-lg text-steel-300">{t('hero.subtitle')}</p>
 
-            {/* Tracking — prominent element */}
-            <div className="mt-10 max-w-xl">
-              <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-white">
-                <Radar className="h-5 w-5 text-crimson-400" /> {t('tracking.title')}
-              </h2>
-              <TrackingSearch large />
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* CTAs — cotización (el rastreo es privado, en el panel del cliente) */}
+            <div className="mt-10 flex flex-wrap gap-3">
               <a
                 href="#cotizador"
-                className="inline-flex items-center gap-2 rounded-xl bg-crimson-600 px-6 py-3.5 font-semibold text-white shadow-glow transition hover:bg-crimson-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-crimson-600 px-7 py-4 text-base font-semibold text-white shadow-glow transition hover:bg-crimson-500"
               >
-                {t('hero.ctaPrimary')} <ArrowRight className="h-4 w-4" />
+                <Calculator className="h-5 w-5" /> {t('hero.ctaPrimary')} <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                to="/servicios"
-                className="glass inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white transition hover:bg-white/15"
+                to="/contacto"
+                className="glass inline-flex items-center gap-2 rounded-xl px-7 py-4 text-base font-semibold text-white transition hover:bg-white/15"
               >
-                {t('hero.ctaSecondary')}
+                <PhoneCall className="h-5 w-5 text-crimson-400" /> {t('hero.ctaTertiary')}
+              </Link>
+              <Link
+                to="/servicios"
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-4 text-sm font-semibold text-steel-300 transition hover:text-white"
+              >
+                {t('hero.ctaSecondary')} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-steel-300">
+              <li className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-crimson-400" /> {t('hero.trustTime')}</li>
+              <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-crimson-400" /> {t('hero.trustNoSignup')}</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-crimson-400" /> {t('hero.trustSecure')}</li>
+            </ul>
           </motion.div>
 
           {/* Stats */}

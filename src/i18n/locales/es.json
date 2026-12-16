@@ -21,7 +21,11 @@
       "cities": "Ciudades cubiertas",
       "onTime": "Entregas a tiempo",
       "years": "Años de experiencia"
-    }
+    },
+    "ctaTertiary": "Hablar con un asesor",
+    "trustTime": "Cotización en segundos",
+    "trustNoSignup": "Sin registro",
+    "trustSecure": "Respuesta en menos de 24 h"
   },
   "tracking": {
     "title": "Rastrea tu envío",
@@ -208,9 +212,9 @@
   "traceability": {
     "badge": "Rastreabilidad en tiempo real",
     "title": "Todos nuestros viajes, rastreados en vivo",
-    "subtitle": "Cada unidad de nuestra flotilla lleva GPS activo. Sigue tu mercancía en el mapa y revisa cada nodo de seguimiento: recepción, aduana, tránsito, reparto y entrega.",
+    "subtitle": "Cada unidad de nuestra flotilla lleva GPS activo. Explora un ejemplo en el mapa de OpenStreetMap y revisa cada nodo de seguimiento: recepción, aduana, tránsito, reparto y entrega.",
     "live": "En vivo",
-    "mapTitle": "Mapa del traslado",
+    "mapTitle": "Mapa OpenStreetMap · Traslado en vivo",
     "nodesTitle": "Nodos de seguimiento",
     "progress": "Avance del viaje",
     "lastUpdate": "Última actualización",
@@ -219,7 +223,7 @@
     "distance": "Distancia total",
     "remaining": "Restante aprox.",
     "viewFull": "Ver rastreo completo",
-    "demoNote": "Datos de demostración — explora los 4 embarques de ejemplo.",
+    "demoNote": "Ejemplo ilustrativo — el rastreo real es privado y vive en el panel del cliente.",
     "features": [
       {
         "title": "GPS en cada unidad",
@@ -233,7 +237,9 @@
         "title": "Alertas proactivas",
         "text": "Te avisamos ante incidencias y cambios de estatus sin que preguntes."
       }
-    ]
+    ],
+    "privateNote": "El rastreo de tus embarques es privado: los clientes lo siguen en tiempo real desde su panel. Lo que ves aquí es un ejemplo ilustrativo con datos de demostración.",
+    "viewPanel": "Ver mis embarques en el panel"
   },
   "faq": {
     "badge": "Preguntas frecuentes",
