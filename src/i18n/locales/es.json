@@ -47,22 +47,52 @@
     "title": "¿Por qué elegirnos?",
     "subtitle": "Ubicación estratégica en el puerto más importante del Pacífico mexicano.",
     "items": [
-      { "title": "Puerta del Pacífico", "text": "Operamos dentro del recinto portuario de Manzanillo: desconsolidación inmediata y cero traslados innecesarios." },
-      { "title": "Trazabilidad 24/7", "text": "GPS en cada unidad y línea de tiempo en vivo. Sabes dónde está tu carga, siempre." },
-      { "title": "Flotilla propia", "text": "Más de 120 unidades tractocamión y caja seca con mantenimiento preventivo certificado." },
-      { "title": "Aduana integrada", "text": "Agentes aduanales propios: despacho ágil de importaciones y exportaciones." }
+      {
+        "title": "Puerta del Pacífico",
+        "text": "Operamos dentro del recinto portuario de Manzanillo: desconsolidación inmediata y cero traslados innecesarios."
+      },
+      {
+        "title": "Trazabilidad 24/7",
+        "text": "GPS en cada unidad y línea de tiempo en vivo. Sabes dónde está tu carga, siempre."
+      },
+      {
+        "title": "Flotilla propia",
+        "text": "Más de 120 unidades tractocamión y caja seca con mantenimiento preventivo certificado."
+      },
+      {
+        "title": "Aduana integrada",
+        "text": "Agentes aduanales propios: despacho ágil de importaciones y exportaciones."
+      }
     ]
   },
   "services": {
     "title": "Servicios",
     "subtitle": "Soluciones integrales de transporte y logística para cada tipo de carga.",
     "items": [
-      { "name": "Carga Completa (FTL)", "text": "Unidad exclusiva para tu mercancía. Salidas diarias a CDMX, Guadalajara, Monterrey y todo el país." },
-      { "name": "Carga Consolidada (LTL)", "text": "Comparte espacio y reduce costos. Consolidación en Manzanillo con rutas programadas." },
-      { "name": "Logística Aduanal", "text": "Despacho de importaciones y exportaciones, clasificación arancelaria y gestión documental." },
-      { "name": "Almacenaje y Distribución", "text": "CEDIs con control de inventario, cross-dock y distribución regional." },
-      { "name": "Última Milla", "text": "Entrega en domicilio con unidades urbanas y confirmación fotográfica." },
-      { "name": "Carga Refrigerada", "text": "Cadena de frío monitoreada de -25°C a 15°C para alimentos y farmacéuticos." }
+      {
+        "name": "Carga Completa (FTL)",
+        "text": "Unidad exclusiva para tu mercancía. Salidas diarias a CDMX, Guadalajara, Monterrey y todo el país."
+      },
+      {
+        "name": "Carga Consolidada (LTL)",
+        "text": "Comparte espacio y reduce costos. Consolidación en Manzanillo con rutas programadas."
+      },
+      {
+        "name": "Logística Aduanal",
+        "text": "Despacho de importaciones y exportaciones, clasificación arancelaria y gestión documental."
+      },
+      {
+        "name": "Almacenaje y Distribución",
+        "text": "CEDIs con control de inventario, cross-dock y distribución regional."
+      },
+      {
+        "name": "Última Milla",
+        "text": "Entrega en domicilio con unidades urbanas y confirmación fotográfica."
+      },
+      {
+        "name": "Carga Refrigerada",
+        "text": "Cadena de frío monitoreada de -25°C a 15°C para alimentos y farmacéuticos."
+      }
     ],
     "cta": "Solicitar cotización"
   },
@@ -75,7 +105,13 @@
     "vision": "Visión",
     "visionText": "Ser el socio logístico más confiable del Pacífico mexicano, reconocido por nuestra trazabilidad total y servicio de clase mundial.",
     "values": "Valores",
-    "valuesItems": ["Seguridad ante todo", "Transparencia radical", "Puntualidad obsesiva", "Cercanía con el cliente", "Mejora continua"],
+    "valuesItems": [
+      "Seguridad ante todo",
+      "Transparencia radical",
+      "Puntualidad obsesiva",
+      "Cercanía con el cliente",
+      "Mejora continua"
+    ],
     "timelineTitle": "Nuestra trayectoria"
   },
   "contact": {
@@ -168,5 +204,102 @@
   "footer": {
     "tagline": "Transporte y logística integral desde el Puerto de Manzanillo.",
     "rights": "Todos los derechos reservados."
+  },
+  "traceability": {
+    "badge": "Rastreabilidad en tiempo real",
+    "title": "Todos nuestros viajes, rastreados en vivo",
+    "subtitle": "Cada unidad de nuestra flotilla lleva GPS activo. Sigue tu mercancía en el mapa y revisa cada nodo de seguimiento: recepción, aduana, tránsito, reparto y entrega.",
+    "live": "En vivo",
+    "mapTitle": "Mapa del traslado",
+    "nodesTitle": "Nodos de seguimiento",
+    "progress": "Avance del viaje",
+    "lastUpdate": "Última actualización",
+    "speed": "Velocidad",
+    "unit": "Unidad",
+    "distance": "Distancia total",
+    "remaining": "Restante aprox.",
+    "viewFull": "Ver rastreo completo",
+    "demoNote": "Datos de demostración — explora los 4 embarques de ejemplo.",
+    "features": [
+      {
+        "title": "GPS en cada unidad",
+        "text": "Posición actualizada cada pocos minutos durante todo el trayecto."
+      },
+      {
+        "title": "Hitos verificados",
+        "text": "Recepción, aduana, tránsito y entrega con fecha, hora y ubicación."
+      },
+      {
+        "title": "Alertas proactivas",
+        "text": "Te avisamos ante incidencias y cambios de estatus sin que preguntes."
+      }
+    ]
+  },
+  "faq": {
+    "badge": "Preguntas frecuentes",
+    "title": "Resolvemos tus dudas de logística",
+    "subtitle": "Todo lo que necesitas saber antes de enviar tu mercancía con nosotros.",
+    "categories": {
+      "all": "Todas",
+      "times": "Tiempos",
+      "costs": "Costos",
+      "customs": "Aduana",
+      "cargo": "Tipos de carga"
+    },
+    "stillHave": "¿Tienes otra duda?",
+    "stillHaveText": "Nuestro equipo responde en menos de 24 horas hábiles.",
+    "cta": "Hablar con un asesor"
+  },
+  "quote": {
+    "badge": "Cotizador en línea",
+    "title": "Cotiza tu envío en segundos",
+    "subtitle": "Selecciona origen y destino, indica peso y dimensiones, y obtén un estimado al instante. Sin registro, sin esperas.",
+    "origin": "Ciudad de origen",
+    "destination": "Ciudad de destino",
+    "originPlaceholder": "Ej. Manzanillo, Colima",
+    "destinationPlaceholder": "Ej. Ciudad de México, CDMX",
+    "searchHint": "Escribe para buscar en la lista",
+    "noResults": "Sin resultados para tu búsqueda",
+    "swap": "Invertir origen y destino",
+    "cargoType": "Tipo de mercancía",
+    "serviceMode": "Modalidad",
+    "ftl": "Carga completa (FTL)",
+    "ltl": "Consolidada (LTL)",
+    "weight": "Peso (kg)",
+    "length": "Largo (cm)",
+    "width": "Ancho (cm)",
+    "height": "Alto (cm)",
+    "packages": "Bultos / tarimas",
+    "insurance": "Seguro de mercancía (+2%)",
+    "calculate": "Calcular estimado",
+    "resultTitle": "Tu estimado",
+    "distance": "Distancia",
+    "transit": "Tránsito estimado",
+    "days": "días",
+    "chargeable": "Peso cobrable",
+    "volumetric": "Peso volumétrico",
+    "baseFare": "Base (recolección y manejo)",
+    "distanceCost": "Flete por distancia",
+    "weightCost": "Flete por peso",
+    "insuranceCost": "Seguro",
+    "total": "Total estimado",
+    "validity": "Vigencia: 15 días · Precios en MXN, sin IVA",
+    "disclaimer": "Estimado referencial. La cotización final se confirma tras revisar mercancía, accesos y disponibilidad de unidad.",
+    "ctaContact": "Confirmar por correo",
+    "copySummary": "Copiar resumen",
+    "copied": "¡Copiado!",
+    "errors": {
+      "sameCity": "El origen y el destino no pueden ser la misma ciudad.",
+      "pickCities": "Selecciona una ciudad de la lista para origen y destino.",
+      "weight": "Indica un peso válido mayor a 0 kg.",
+      "dimensions": "Las dimensiones son opcionales, pero si las indicas deben ser mayores a 0."
+    },
+    "cargoTypes": {
+      "general": "General",
+      "refrigerated": "Refrigerada",
+      "fragile": "Frágil",
+      "oversized": "Sobredimensionada",
+      "hazardous": "Peligrosa"
+    }
   }
 }

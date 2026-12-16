@@ -47,22 +47,52 @@
     "title": "Why choose us?",
     "subtitle": "Strategic location at Mexico's most important Pacific port.",
     "items": [
-      { "title": "Pacific Gateway", "text": "We operate inside the Manzanillo port precinct: immediate deconsolidation and zero unnecessary transfers." },
-      { "title": "24/7 Traceability", "text": "GPS on every unit and a live timeline. You always know where your cargo is." },
-      { "title": "Own Fleet", "text": "Over 120 tractor-trailers and dry vans with certified preventive maintenance." },
-      { "title": "Integrated Customs", "text": "In-house customs brokers: fast import and export clearance." }
+      {
+        "title": "Pacific Gateway",
+        "text": "We operate inside the Manzanillo port precinct: immediate deconsolidation and zero unnecessary transfers."
+      },
+      {
+        "title": "24/7 Traceability",
+        "text": "GPS on every unit and a live timeline. You always know where your cargo is."
+      },
+      {
+        "title": "Own Fleet",
+        "text": "Over 120 tractor-trailers and dry vans with certified preventive maintenance."
+      },
+      {
+        "title": "Integrated Customs",
+        "text": "In-house customs brokers: fast import and export clearance."
+      }
     ]
   },
   "services": {
     "title": "Services",
     "subtitle": "End-to-end transportation and logistics solutions for every type of cargo.",
     "items": [
-      { "name": "Full Truckload (FTL)", "text": "Exclusive unit for your freight. Daily departures to Mexico City, Guadalajara, Monterrey and nationwide." },
-      { "name": "Less Than Truckload (LTL)", "text": "Share space and cut costs. Consolidation in Manzanillo with scheduled routes." },
-      { "name": "Customs Brokerage", "text": "Import and export clearance, tariff classification and document management." },
-      { "name": "Warehousing & Distribution", "text": "Distribution centers with inventory control, cross-dock and regional distribution." },
-      { "name": "Last Mile", "text": "Door-to-door delivery with urban units and photo proof of delivery." },
-      { "name": "Refrigerated Cargo", "text": "Monitored cold chain from -25°C to 15°C for food and pharmaceuticals." }
+      {
+        "name": "Full Truckload (FTL)",
+        "text": "Exclusive unit for your freight. Daily departures to Mexico City, Guadalajara, Monterrey and nationwide."
+      },
+      {
+        "name": "Less Than Truckload (LTL)",
+        "text": "Share space and cut costs. Consolidation in Manzanillo with scheduled routes."
+      },
+      {
+        "name": "Customs Brokerage",
+        "text": "Import and export clearance, tariff classification and document management."
+      },
+      {
+        "name": "Warehousing & Distribution",
+        "text": "Distribution centers with inventory control, cross-dock and regional distribution."
+      },
+      {
+        "name": "Last Mile",
+        "text": "Door-to-door delivery with urban units and photo proof of delivery."
+      },
+      {
+        "name": "Refrigerated Cargo",
+        "text": "Monitored cold chain from -25°C to 15°C for food and pharmaceuticals."
+      }
     ],
     "cta": "Request a quote"
   },
@@ -75,7 +105,13 @@
     "vision": "Vision",
     "visionText": "To be the most trusted logistics partner on Mexico's Pacific coast, recognized for total traceability and world-class service.",
     "values": "Values",
-    "valuesItems": ["Safety above all", "Radical transparency", "Obsessive punctuality", "Customer closeness", "Continuous improvement"],
+    "valuesItems": [
+      "Safety above all",
+      "Radical transparency",
+      "Obsessive punctuality",
+      "Customer closeness",
+      "Continuous improvement"
+    ],
     "timelineTitle": "Our journey"
   },
   "contact": {
@@ -168,5 +204,102 @@
   "footer": {
     "tagline": "End-to-end transportation and logistics from the Port of Manzanillo.",
     "rights": "All rights reserved."
+  },
+  "traceability": {
+    "badge": "Real-time tracking",
+    "title": "Every trip, tracked live",
+    "subtitle": "Every unit in our fleet carries active GPS. Follow your freight on the map and review each tracking node: receipt, customs, transit, delivery and handover.",
+    "live": "Live",
+    "mapTitle": "Trip map",
+    "nodesTitle": "Tracking nodes",
+    "progress": "Trip progress",
+    "lastUpdate": "Last update",
+    "speed": "Speed",
+    "unit": "Unit",
+    "distance": "Total distance",
+    "remaining": "Approx. remaining",
+    "viewFull": "View full tracking",
+    "demoNote": "Demo data — explore the 4 sample shipments.",
+    "features": [
+      {
+        "title": "GPS on every unit",
+        "text": "Position refreshed every few minutes throughout the trip."
+      },
+      {
+        "title": "Verified milestones",
+        "text": "Receipt, customs, transit and delivery with date, time and location."
+      },
+      {
+        "title": "Proactive alerts",
+        "text": "We notify you of incidents and status changes without you asking."
+      }
+    ]
+  },
+  "faq": {
+    "badge": "Frequently asked questions",
+    "title": "Your logistics questions, answered",
+    "subtitle": "Everything you need to know before shipping your freight with us.",
+    "categories": {
+      "all": "All",
+      "times": "Transit times",
+      "costs": "Costs",
+      "customs": "Customs",
+      "cargo": "Cargo types"
+    },
+    "stillHave": "Still have a question?",
+    "stillHaveText": "Our team replies within one business day.",
+    "cta": "Talk to an advisor"
+  },
+  "quote": {
+    "badge": "Online quote tool",
+    "title": "Get your shipping estimate in seconds",
+    "subtitle": "Pick origin and destination, enter weight and dimensions, and get an instant estimate. No sign-up, no waiting.",
+    "origin": "Origin city",
+    "destination": "Destination city",
+    "originPlaceholder": "E.g. Manzanillo, Colima",
+    "destinationPlaceholder": "E.g. Mexico City, CDMX",
+    "searchHint": "Type to search the list",
+    "noResults": "No results for your search",
+    "swap": "Swap origin and destination",
+    "cargoType": "Cargo type",
+    "serviceMode": "Service mode",
+    "ftl": "Full truckload (FTL)",
+    "ltl": "Consolidated (LTL)",
+    "weight": "Weight (kg)",
+    "length": "Length (cm)",
+    "width": "Width (cm)",
+    "height": "Height (cm)",
+    "packages": "Packages / pallets",
+    "insurance": "Cargo insurance (+2%)",
+    "calculate": "Calculate estimate",
+    "resultTitle": "Your estimate",
+    "distance": "Distance",
+    "transit": "Estimated transit",
+    "days": "days",
+    "chargeable": "Chargeable weight",
+    "volumetric": "Volumetric weight",
+    "baseFare": "Base (pickup & handling)",
+    "distanceCost": "Distance freight",
+    "weightCost": "Weight freight",
+    "insuranceCost": "Insurance",
+    "total": "Estimated total",
+    "validity": "Valid for 15 days · Prices in MXN, before VAT",
+    "disclaimer": "Reference estimate. The final quote is confirmed after reviewing cargo, site access and unit availability.",
+    "ctaContact": "Confirm by email",
+    "copySummary": "Copy summary",
+    "copied": "Copied!",
+    "errors": {
+      "sameCity": "Origin and destination cannot be the same city.",
+      "pickCities": "Pick a city from the list for origin and destination.",
+      "weight": "Enter a valid weight greater than 0 kg.",
+      "dimensions": "Dimensions are optional, but if provided they must be greater than 0."
+    },
+    "cargoTypes": {
+      "general": "General",
+      "refrigerated": "Refrigerated",
+      "fragile": "Fragile",
+      "oversized": "Oversized",
+      "hazardous": "Hazardous"
+    }
   }
 }
