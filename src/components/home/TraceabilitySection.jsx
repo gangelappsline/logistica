@@ -2,16 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CalendarDays, Gauge, MapPin, Navigation, Radar, Route, Truck, Weight } from 'lucide-react';
+import { ArrowRight, CalendarDays, Gauge, Lock, MapPin, Navigation, Radar, Route, Truck, Weight } from 'lucide-react';
 import { shipments } from '../../data/mockData';
-import { MAP_ROUTES, pathFromPoints, pointAlongRoute } from '../../data/logistics';
 import TrackingTimeline from '../TrackingTimeline';
 import Badge from '../ui/Badge';
 import { cn } from '../../utils/cn';
-
-// Simplified Mexico silhouette (stylized, not to scale) for the demo map.
-const MEXICO_PATH =
-  'M120,90 L300,55 L470,70 L640,95 L720,150 L700,230 L640,300 L600,380 L520,430 L430,445 L330,430 L240,400 L160,360 L110,300 L95,220 L105,140 Z';
+import OSMMap from './OSMMap';
 
 const LIVE_STATS = {
   'LR-2026-8841': { speed: '62 km/h', unit: 'U-042', distanceKm: 780, updated: 'hace 4 min' },
@@ -20,107 +16,13 @@ const LIVE_STATS = {
   'LR-2026-4410': { speed: '64 km/h', unit: 'U-105', distanceKm: 880, updated: 'hace 7 min' },
 };
 
-function RouteMap({ shipment }) {
-  const route = MAP_ROUTES[shipment.id] || MAP_ROUTES['LR-2026-8841'];
-  const points = route.points;
-  const progress = shipment.currentStep / (shipment.timeline.length - 1);
-  const truck = pointAlongRoute(points, progress);
-  const origin = points[0];
-  const destination = points[points.length - 1];
-  const path = pathFromPoints(points);
-
-  return (
-    <svg viewBox="0 0 800 520" className="h-full w-full" role="img" aria-label={`Ruta ${shipment.origin} a ${shipment.destination}`}>
-      <defs>
-        <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#e5383b" />
-          <stop offset="100%" stopColor="#f36d6d" />
-        </linearGradient>
-        <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-        </pattern>
-      </defs>
-
-      <rect width="800" height="520" fill="#0a0a0a" />
-      <rect width="800" height="520" fill="url(#mapGrid)" />
-
-      {/* Ocean */}
-      <text x="70" y="470" fill="rgba(163,163,174,0.55)" fontSize="13" letterSpacing="3" fontStyle="italic">OCÉANO PACÍFICO</text>
-      <text x="640" y="470" fill="rgba(163,163,174,0.4)" fontSize="11" letterSpacing="2" fontStyle="italic">GOLFO DE MÉXICO</text>
-
-      {/* Landmass */}
-      <path d={MEXICO_PATH} fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
-
-      {/* Full route (dim) */}
-      <path d={path} fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 8" />
-
-      {/* Completed portion */}
-      <motion.path
-        key={shipment.id}
-        d={path}
-        fill="none"
-        stroke="url(#routeGrad)"
-        strokeWidth="4"
-        strokeLinecap="round"
-        pathLength={progress}
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: progress }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      />
-
-      {/* Intermediate nodes */}
-      {points.slice(1, -1).map((p, i) => (
-        <g key={i}>
-          <circle cx={p.x} cy={p.y} r="7" fill="#141414" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
-          <text x={p.x + 12} y={p.y + 4} fill="rgba(201,201,209,0.85)" fontSize="11">{p.label}</text>
-        </g>
-      ))}
-
-      {/* Origin */}
-      <g>
-        <circle cx={origin.x} cy={origin.y} r="14" fill="rgba(193,18,31,0.25)" />
-        <circle cx={origin.x} cy={origin.y} r="7" fill="#c1121f" stroke="#fff" strokeWidth="2" />
-        <text x={origin.x} y={origin.y + 32} textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700">{origin.label}</text>
-      </g>
-
-      {/* Destination */}
-      <g>
-        <circle cx={destination.x} cy={destination.y} r="14" fill="rgba(255,255,255,0.12)" />
-        <circle cx={destination.x} cy={destination.y} r="7" fill="#fff" stroke="#c1121f" strokeWidth="2" />
-        <text x={destination.x} y={destination.y + 32} textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700">{destination.label}</text>
-      </g>
-
-      {/* Truck marker */}
-      <motion.g
-        key={`truck-${shipment.id}`}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, x: truck.x, y: truck.y }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <circle r="18" fill="rgba(229,56,59,0.25)">
-          <animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.4s" repeatCount="indefinite" />
-        </circle>
-        <circle r="11" fill="#c1121f" stroke="#fff" strokeWidth="2" />
-        <text y="4" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="800">LR</text>
-      </motion.g>
-
-      {/* Compass */}
-      <g transform="translate(745,60)">
-        <circle r="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
-        <path d="M0,-14 L5,4 L0,0 L-5,4 Z" fill="#e5383b" />
-        <text y="18" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="10" fontWeight="700">N</text>
-      </g>
-    </svg>
-  );
-}
-
 export default function TraceabilitySection() {
   const { t } = useTranslation();
   const [activeId, setActiveId] = useState(shipments[0].id);
   const shipment = useMemo(() => shipments.find((s) => s.id === activeId) || shipments[0], [activeId]);
   const current = shipment.timeline[shipment.currentStep];
-  const progressPct = Math.round((shipment.currentStep / (shipment.timeline.length - 1)) * 100);
+  const progress = shipment.currentStep / (shipment.timeline.length - 1);
+  const progressPct = Math.round(progress * 100);
   const live = LIVE_STATS[shipment.id] || LIVE_STATS['LR-2026-8841'];
   const remainingKm = Math.round(live.distanceKm * (1 - progressPct / 100));
 
@@ -136,6 +38,10 @@ export default function TraceabilitySection() {
           </span>
           <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{t('traceability.title')}</h2>
           <p className="mt-3 text-steel-400">{t('traceability.subtitle')}</p>
+          <p className="mx-auto mt-4 flex max-w-xl items-start justify-center gap-2 text-xs leading-relaxed text-steel-500">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson-400" />
+            <span>{t('traceability.privateNote')}</span>
+          </p>
         </div>
 
         {/* Feature chips */}
@@ -170,11 +76,11 @@ export default function TraceabilitySection() {
 
         {/* Map + nodes */}
         <div className="mt-8 grid gap-6 lg:grid-cols-5">
-          {/* LEFT: map with trip info */}
+          {/* LEFT: OpenStreetMap with trip info */}
           <motion.div
-            key={shipment.id}
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45 }}
             className="overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-card lg:col-span-3"
           >
@@ -194,11 +100,14 @@ export default function TraceabilitySection() {
               </Badge>
             </div>
 
-            <div className="relative aspect-[800/520] w-full">
-              <RouteMap shipment={shipment} />
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-ink-950/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+            <div className="relative h-[420px] w-full sm:h-[480px]">
+              <OSMMap shipmentId={shipment.id} progress={progress} />
+              <div className="pointer-events-none absolute left-4 top-4 z-[500] flex items-center gap-2 rounded-full bg-ink-950/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
                 <Radar className="h-3.5 w-3.5 text-emerald-400" />
                 {t('traceability.mapTitle')}
+              </div>
+              <div className="pointer-events-none absolute bottom-4 right-4 z-[500] rounded-full bg-ink-950/85 px-3 py-1.5 text-[11px] font-semibold text-steel-300 backdrop-blur">
+                © OpenStreetMap
               </div>
             </div>
 
@@ -269,10 +178,10 @@ export default function TraceabilitySection() {
               </motion.div>
             </AnimatePresence>
             <Link
-              to={`/track/${shipment.id}`}
+              to="/login"
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-crimson-600 px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-crimson-500"
             >
-              {t('traceability.viewFull')} <ArrowRight className="h-4 w-4" />
+              <Lock className="h-4 w-4" /> {t('traceability.viewPanel')} <ArrowRight className="h-4 w-4" />
             </Link>
             <p className="mt-3 text-center text-xs text-steel-500">{t('traceability.demoNote')}</p>
           </div>

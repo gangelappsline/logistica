@@ -21,7 +21,11 @@
       "cities": "Cities covered",
       "onTime": "On-time delivery",
       "years": "Years of experience"
-    }
+    },
+    "ctaTertiary": "Talk to an advisor",
+    "trustTime": "Quote in seconds",
+    "trustNoSignup": "No sign-up",
+    "trustSecure": "Reply within 24 h"
   },
   "tracking": {
     "title": "Track your shipment",
@@ -208,9 +212,9 @@
   "traceability": {
     "badge": "Real-time tracking",
     "title": "Every trip, tracked live",
-    "subtitle": "Every unit in our fleet carries active GPS. Follow your freight on the map and review each tracking node: receipt, customs, transit, delivery and handover.",
+    "subtitle": "Every unit in our fleet carries active GPS. Explore an example on the OpenStreetMap and review each tracking node: receipt, customs, transit, delivery and handover.",
     "live": "Live",
-    "mapTitle": "Trip map",
+    "mapTitle": "OpenStreetMap · Live trip",
     "nodesTitle": "Tracking nodes",
     "progress": "Trip progress",
     "lastUpdate": "Last update",
@@ -219,7 +223,7 @@
     "distance": "Total distance",
     "remaining": "Approx. remaining",
     "viewFull": "View full tracking",
-    "demoNote": "Demo data — explore the 4 sample shipments.",
+    "demoNote": "Illustrative example — real tracking is private and lives in the customer dashboard.",
     "features": [
       {
         "title": "GPS on every unit",
@@ -233,7 +237,9 @@
         "title": "Proactive alerts",
         "text": "We notify you of incidents and status changes without you asking."
       }
-    ]
+    ],
+    "privateNote": "Tracking your shipments is private: customers follow them in real time from their dashboard. What you see here is an illustrative example with demo data.",
+    "viewPanel": "View my shipments in the dashboard"
   },
   "faq": {
     "badge": "Frequently asked questions",

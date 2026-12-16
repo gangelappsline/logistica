@@ -173,55 +173,53 @@ export function estimateQuote({ origin, destination, weightKg, lengthCm, widthCm
   };
 }
 
-// ── Stylized map routes (SVG viewBox 0 0 800 520) ──────────────────────────
-// Each route lists waypoints from origin to destination. The truck marker is
-// positioned by interpolating along these points by shipment progress.
+// ── Real map routes (OpenStreetMap / Leaflet, lat/lng waypoints) ───────────
+// Each route lists geographic waypoints from origin to destination. The truck
+// marker is positioned by interpolating along these points by trip progress.
 
 export const MAP_ROUTES = {
   'LR-2026-8841': {
     points: [
-      { x: 150, y: 330, label: 'Manzanillo' },
-      { x: 230, y: 300, label: 'Colima' },
-      { x: 320, y: 285, label: 'Guadalajara' },
-      { x: 400, y: 300, label: 'Toluca' },
-      { x: 445, y: 315, label: 'CDMX' },
+      { lat: 19.05, lng: -104.32, label: 'Manzanillo' },
+      { lat: 19.24, lng: -103.73, label: 'Colima' },
+      { lat: 20.66, lng: -103.35, label: 'Guadalajara' },
+      { lat: 19.29, lng: -99.65, label: 'Toluca' },
+      { lat: 19.43, lng: -99.13, label: 'CDMX' },
     ],
   },
   'LR-2026-7730': {
     points: [
-      { x: 150, y: 330, label: 'Manzanillo' },
-      { x: 230, y: 300, label: 'Colima' },
-      { x: 300, y: 270, label: 'Guadalajara' },
+      { lat: 19.05, lng: -104.32, label: 'Manzanillo' },
+      { lat: 19.24, lng: -103.73, label: 'Colima' },
+      { lat: 20.66, lng: -103.35, label: 'Guadalajara' },
     ],
   },
   'LR-2026-5521': {
     points: [
-      { x: 150, y: 330, label: 'Manzanillo' },
-      { x: 260, y: 270, label: 'Guadalajara' },
-      { x: 380, y: 210, label: 'Saltillo' },
-      { x: 470, y: 150, label: 'Monterrey' },
+      { lat: 19.05, lng: -104.32, label: 'Manzanillo' },
+      { lat: 20.66, lng: -103.35, label: 'Guadalajara' },
+      { lat: 25.42, lng: -100.99, label: 'Saltillo' },
+      { lat: 25.69, lng: -100.31, label: 'Monterrey' },
     ],
   },
   'LR-2026-4410': {
     points: [
-      { x: 150, y: 330, label: 'Manzanillo' },
-      { x: 280, y: 310, label: 'Morelia' },
-      { x: 400, y: 320, label: 'Puebla' },
-      { x: 500, y: 330, label: 'Puebla · Parque Industrial' },
+      { lat: 19.05, lng: -104.32, label: 'Manzanillo' },
+      { lat: 19.70, lng: -101.19, label: 'Morelia' },
+      { lat: 19.04, lng: -98.20, label: 'Puebla' },
+      { lat: 19.00, lng: -98.15, label: 'Puebla · Parque Industrial' },
     ],
   },
 };
 
-/** Interpolate a position along a polyline at t ∈ [0,1]. */
-export function pointAlongRoute(points, t) {
-  if (!points?.length) return { x: 0, y: 0 };
+/** Interpolate a lat/lng position along a polyline at t \u2208 [0,1]. */
+export function pointAlongLatLng(points, t) {
+  if (!points?.length) return { lat: 0, lng: 0 };
   if (points.length === 1) return points[0];
   const segs = [];
   let total = 0;
   for (let i = 0; i < points.length - 1; i++) {
-    const dx = points[i + 1].x - points[i].x;
-    const dy = points[i + 1].y - points[i].y;
-    const len = Math.hypot(dx, dy);
+    const len = Math.hypot(points[i + 1].lat - points[i].lat, points[i + 1].lng - points[i].lng);
     segs.push(len);
     total += len;
   }
@@ -230,8 +228,8 @@ export function pointAlongRoute(points, t) {
     if (target <= segs[i] || i === segs.length - 1) {
       const f = segs[i] === 0 ? 0 : target / segs[i];
       return {
-        x: points[i].x + (points[i + 1].x - points[i].x) * f,
-        y: points[i].y + (points[i + 1].y - points[i].y) * f,
+        lat: points[i].lat + (points[i + 1].lat - points[i].lat) * f,
+        lng: points[i].lng + (points[i + 1].lng - points[i].lng) * f,
       };
     }
     target -= segs[i];
@@ -239,4 +237,4 @@ export function pointAlongRoute(points, t) {
   return points[points.length - 1];
 }
 
-export const pathFromPoints = (points) => points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+export const latLngsOf = (points) => points.map((p) => [p.lat, p.lng]);

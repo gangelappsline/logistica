@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, MapPin, CalendarDays, Weight, PackageCheck, Truck } from 'lucide-react';
 import { findShipment } from '../../data/mockData';
 import TrackingTimeline from '../../components/TrackingTimeline';
+import OSMMap from '../../components/home/OSMMap';
 import { GlassCard } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import PageTransition from '../../components/PageTransition';
@@ -56,13 +57,12 @@ export default function Track() {
                 </div>
               </GlassCard>
 
-              <div className="rounded-2xl border border-white/10 bg-ink-800 p-5">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-steel-400"><MapPin className="h-4 w-4 text-crimson-400" /> Ubicación GPS</p>
-                <div className="relative mt-4 flex h-40 items-center justify-center overflow-hidden rounded-xl bg-ink-900 bg-grid">
-                  <div className="absolute inset-0 bg-gradient-to-br from-crimson-900/20 to-transparent" />
-                  <div className="relative flex items-center gap-2 rounded-full bg-crimson-600 px-4 py-2 text-xs font-bold text-white shadow-glow"><span className="h-2 w-2 animate-pulse rounded-full bg-white" />{current.location}</div>
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+                <p className="flex items-center gap-2 px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-steel-400"><MapPin className="h-4 w-4 text-crimson-400" /> Ubicación GPS · OpenStreetMap</p>
+                <div className="relative mt-4 h-64 w-full">
+                  <OSMMap shipmentId={shipment.id} progress={shipment.currentStep / (shipment.timeline.length - 1)} />
                 </div>
-                <p className="mt-3 text-xs text-steel-500">Actualizado en tiempo real · Unidad LR-042</p>
+                <p className="px-5 py-3 text-xs text-steel-500">Actualizado en tiempo real · {current.location}</p>
               </div>
             </div>
 
