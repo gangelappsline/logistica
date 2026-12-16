@@ -5,6 +5,9 @@ import { Anchor, Radar, Truck, Landmark, ArrowRight, ShieldCheck, Award, BadgeCh
 import TrackingSearch from '../../components/TrackingSearch';
 import { GlassCard } from '../../components/ui/Card';
 import PageTransition from '../../components/PageTransition';
+import TraceabilitySection from '../../components/home/TraceabilitySection';
+import QuoteSection from '../../components/home/QuoteSection';
+import FaqSection from '../../components/home/FaqSection';
 import { marketingCopy } from '../../data/marketingCopy';
 
 const WHY_ICONS = [Anchor, Radar, Truck, Landmark];
@@ -61,12 +64,12 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contacto"
+              <a
+                href="#cotizador"
                 className="inline-flex items-center gap-2 rounded-xl bg-crimson-600 px-6 py-3.5 font-semibold text-white shadow-glow transition hover:bg-crimson-500"
               >
                 {t('hero.ctaPrimary')} <ArrowRight className="h-4 w-4" />
-              </Link>
+              </a>
               <Link
                 to="/servicios"
                 className="glass inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white transition hover:bg-white/15"
@@ -115,6 +118,15 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      {/* ── TRACEABILITY (live map + tracking nodes) ───────────────────── */}
+      <TraceabilitySection />
+
+      {/* ── QUOTE TOOL (origin/destination + cargo) ────────────────────── */}
+      <QuoteSection />
+
+      {/* ── FAQ ────────────────────────────────────────────────────────── */}
+      <FaqSection />
 
       {/* ── ILLUSTRATIVE CUSTOMER STORIES ─────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
